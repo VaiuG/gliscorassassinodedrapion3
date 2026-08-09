@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Rendimentos</title>
+</head>
+<body>
+    <h2>Calculadora de Rendimentos</h2>
+    <label>Saldo:</label><br>
+    <input type="number" id="saldo"><br><br>
+    <label>Taxa(%):</label><br>
+    <input type="number" id="taxa"><br><br>
+    <label>Meses:</label><br>
+    <input type="number" id="meses"><br><br>
+    <button onclick="calcular()">Calcular</button>
+    <div id="resultado"></div>
+    <script>
+        function calcular() {
+    let saldo = Number(document.getElementById("saldo").value);
+    let taxa = Number(document.getElementById("taxa").value);
+    let meses = Number(document.getElementById("meses").value);
+    let res = document.getElementById("resultado");
+    if (saldo <= 0 || taxa <= 0 || meses <= 0 || isNaN(saldo) || isNaN(taxa) || isNaN(meses)) {
+    res.innerHTML = "<p>Digite um número válido e maior que zero!</p>";
+    return;
+}
+    let total = saldo;
+    let saida = "";
+    for (let i = 1; i <= meses; i++) {
+    let rendimento = total * (taxa / 100);
+    total += rendimento;
+    saida += `<p>No ${i}º mês a aplicação rendeu R$ ${rendimento.toFixed(2).replace('.', ',')} e o total aplicado passou a ser R$ ${total.toFixed(2).replace('.', ',')}</p>`;
+}
+    saida += `<p>O saldo final da aplicação será de R$ ${total.toFixed(2).replace('.', ',')}</p>`;
+    res.innerHTML = saida;
+}
+    </script>
+</body>
+</html>
